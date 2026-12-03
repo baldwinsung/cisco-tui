@@ -111,6 +111,7 @@ tview widgets directly — they marshal UI updates back with
 ```sh
 scripts/run.sh         # go run . — launch the TUI
 scripts/test.sh        # go test ./... — run the parser/config unit tests
+scripts/screenshot.sh  # regenerate screenshots/cisco-tui.png (fake IOS ssh + simulated screen + headless Chrome)
 go build -o simpleciscotui .   # build a binary
 ```
 

@@ -1,0 +1,36 @@
+#!/bin/bash
+# Fake Cisco IOS switch used by scripts/screenshot.sh: it stands in for `ssh` on PATH.
+# All data is made up; addresses are RFC 5737 documentation ranges.
+REMOVED=""
+P='SW1#'
+printf '%s' "$P"
+while IFS= read -r line; do
+  line=${line%$'\r'}
+  case "$line" in
+    "show ip interface brief")
+cat <<'T'
+Interface              IP-Address      OK? Method Status                Protocol
+Vlan1                  unassigned      YES unset  administratively down down
+Vlan10                 192.0.2.1       YES manual up                    up
+Vlan20                 198.51.100.1    YES manual up                    up
+Vlan30                 203.0.113.1     YES manual up                    up
+GigabitEthernet0/1     unassigned      YES unset  up                    up
+GigabitEthernet0/2     unassigned      YES unset  down                  down
+T
+;;
+    "show running-config interface"*)
+      i=${line#show running-config interface }
+      printf 'Building configuration...\n\nCurrent configuration : 142 bytes\n!\ninterface %s\n ip address 198.51.100.1 255.255.255.0\n' "$i"
+      for b in "GUEST-IN in" "GUEST-OUT out"; do
+        case "$REMOVED" in *"|$b|"*) ;; *) printf ' ip access-group %s\n' "$b";; esac
+      done
+      printf 'end\n';;
+    "no ip access-group "*) REMOVED="$REMOVED|${line#no ip access-group }|";;
+    "write memory") printf 'Building configuration...\n[OK]\n';;
+    "configure terminal") printf 'Enter configuration commands, one per line.  End with CNTL/Z.\n'; P='SW1(config)#';;
+    interface*) P='SW1(config-if)#';;
+    end) P='SW1#';;
+    exit) exit 0;;
+  esac
+  printf '%s' "$P"
+done
