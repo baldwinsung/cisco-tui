@@ -22,6 +22,8 @@ call runs in its own goroutine so the UI never freezes mid-operation.
 [creack/pty]: https://github.com/creack/pty
 [tview]: https://github.com/rivo/tview
 
+<img src="screenshots/cisco-tui.png" width="640" alt="Remove ACL screen: interface picker on the left, IOS commands and device replies in the log on the right (fake switch, documentation addresses)">
+
 ## What it does
 
 | Action | What runs on the device |
