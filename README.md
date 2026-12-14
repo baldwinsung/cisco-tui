@@ -1,8 +1,12 @@
-# SimpleCiscoTUI
+<p align="center">
+  <img src="screenshots/banner.png" alt="SimpleCiscoTUI: Interface ACLs on Cisco IOS, without the typing." width="100%">
+</p>
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-![Go](https://img.shields.io/badge/go-1.24%2B-00ADD8.svg)
-[![Built with tview](https://img.shields.io/badge/built%20with-tview-5a4fcf.svg)](https://github.com/rivo/tview)
+<p align="center">
+  <img alt="Go" src="https://img.shields.io/badge/Go-00ADD8?logo=go&logoColor=white">
+  <img alt="Cisco IOS" src="https://img.shields.io/badge/Cisco-IOS-1BA0D7">
+  <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-8957e5"></a>
+</p>
 
 A tiny terminal UI for the three Cisco IOS chores you reach for most when
 shuffling interface ACLs:
