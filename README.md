@@ -49,17 +49,11 @@ IOS commands and the device's reply in the side log.
 Requires Go 1.24+ and the `ssh` client on your `PATH`.
 
 ```sh
-git clone https://github.com/baldwinsung/cisco-tui.git
-cd cisco-tui
-scripts/run.sh
+curl -fsSL https://raw.githubusercontent.com/baldwinsung/cisco-tui/main/install.sh | sh
 ```
 
-`scripts/run.sh` is just `go run .`. Or build a binary:
-
-```sh
-go build -o simpleciscotui .
-./simpleciscotui
-```
+Then run `simpleciscotui` (installed in `~/.local/bin`). From a checkout,
+`scripts/run.sh` runs it without installing.
 
 ## Config file (recommended)
 
